@@ -9376,7 +9376,8 @@
         "uniqueness": 0.75,
         "final": 0.797
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "界面新闻",
@@ -9465,7 +9466,8 @@
         "uniqueness": 0.55,
         "final": 0.797
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "The Hill",
@@ -10592,7 +10594,8 @@
         "uniqueness": 0.7,
         "final": 0.797
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "Notes from Poland",
@@ -12889,6 +12892,177 @@
         "authority": 0.7,
         "uniqueness": 0.8,
         "final": 0.823
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Jamestown China Brief",
+      "url": "https://jamestown.org/feed/",
+      "language": "en",
+      "category": "china_depth",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 2.37,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 480,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.72,
+        "uniqueness": 0.7,
+        "final": 0.836
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "UnHerd",
+      "url": "https://unherd.com/feed/",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 30,
+        "newest_age_hours": 20.01,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 35,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 1.0,
+        "content_depth": 0.0,
+        "authority": 0.62,
+        "uniqueness": 0.55,
+        "final": 0.766
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "The Marshall Project",
+      "url": "https://www.themarshallproject.org/rss/recent.rss",
+      "language": "en",
+      "category": "north_america",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 50,
+        "newest_age_hours": 177.27,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 134,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.0,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.78,
+        "uniqueness": 0.75,
+        "final": 0.686
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Maclean's",
+      "url": "https://macleans.ca/feed/",
+      "language": "en",
+      "category": "north_america",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 40,
+        "newest_age_hours": 3.55,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 91,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.3,
+        "authority": 0.72,
+        "uniqueness": 0.6,
+        "final": 0.836
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "GEN Genetic Engineering News",
+      "url": "https://www.genengnews.com/feed/",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 1.12,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 380,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.7,
+        "uniqueness": 0.5,
+        "final": 0.79
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Health Policy Watch",
+      "url": "https://healthpolicy-watch.news/feed/",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 2.48,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 393,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.6,
+        "uniqueness": 0.75,
+        "final": 0.81
       },
       "status": "discovered"
     }
