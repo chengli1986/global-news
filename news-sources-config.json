@@ -328,15 +328,15 @@
         "limit": 3
       },
       {
-        "name": "The Irrawaddy",
-        "url": "https://www.irrawaddy.com/feed",
+        "name": "Irish Times",
+        "url": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?outputType=xml",
         "keywords": [],
         "limit": 3,
         "trial": true
       },
       {
-        "name": "Irish Times",
-        "url": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?outputType=xml",
+        "name": "Pew Research Center",
+        "url": "https://www.pewresearch.org/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
