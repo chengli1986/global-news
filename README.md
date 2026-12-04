@@ -26,7 +26,7 @@ Cron (1x daily: 12:05 BJT)
 | `unified-global-news-sender.py` | Core engine — parallel fetches from all sources via ThreadPoolExecutor, generates newspaper-style HTML email with per-article timestamps, sends via SMTP. Uses stdlib `html.escape()` with `quote=False` for title/text escaping (escapes `&<>` but leaves quotes and apostrophes as-is for email client compatibility) |
 | `global-news-cron-wrapper.sh` | Cron wrapper — manages logging, config validation, environment setup, and error handling |
 | `news-sources-config.json` | Central config for all news sources with per-source name, URL, type, keywords, article limit, and max age |
-| `rss-health-check.py` | Health monitor — checks RSS sources in parallel, tracks consecutive failures, auto-swaps to fallback URLs after 3 failures, sends email alerts |
+| `rss-health-check.py` | Health monitor — checks RSS sources in parallel (a network-level failure gets one sequential retry before it counts, 2026-12-04), tracks consecutive failures, auto-swaps to fallback URLs after 3 failures, sends email alerts |
 
 ## RSS Health Monitor
 
@@ -267,7 +267,7 @@ Rebalanced weights (Apr 2026): reliability 0.25→0.10, content_quality 0.20→0
 ### Tests
 
 ```bash
-python3 -m pytest tests/ -q   # 456 tests (pipeline + trial manager + discovery + sender + rss_registry + demote + backfill + production-review + region-routing + science-health + revival probe + region-rules liveness + contract defenses + rotation ratchet visibility + trial tier lifecycle + self-baseline rotation gate + config-context annotation + same-day run dedup + chronic laggards + quota hold + no-op auto-swap guard)
+python3 -m pytest tests/ -q   # 460 tests (pipeline + trial manager + discovery + sender + rss_registry + demote + backfill + production-review + region-routing + science-health + revival probe + region-rules liveness + contract defenses + rotation ratchet visibility + trial tier lifecycle + self-baseline rotation gate + config-context annotation + same-day run dedup + chronic laggards + quota hold + no-op auto-swap guard + unreachable retry)
 ./scripts/check-deleted-state-refs.sh            # pre-commit check: no refs to deleted state files
 ./scripts/check-shell-prompt-assignments.sh      # pre-commit check: multi-line shell VAR="..." must have : "${VAR:?...}" guard
 ```

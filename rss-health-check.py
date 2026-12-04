@@ -305,6 +305,22 @@ def run_checks():
             except Exception as e:
                 results[name] = {"ok": False, "error": f"exception: {e}", "article_count": 0, "newest_age_hours": None}
 
+    # One sequential retry for network-level failures (2026-12-04): 纽约时报中文
+    # timed out at 12:05 three days running under 10 parallel workers, while
+    # the 12:15 news run fetched it fine and a lone probe took 0.03s. Content
+    # failures (stale/empty/parse) are not retried — a re-fetch returns the
+    # same feed.
+    for name, url, stype, max_age in tasks:
+        res = results.get(name)
+        if res and not res["ok"] and str(res.get("error") or "").startswith("unreachable:"):
+            try:
+                _, res2 = check_source(name, url, stype, max_age)
+            except Exception as e:
+                res2 = {"ok": False, "error": f"exception: {e}", "article_count": 0, "newest_age_hours": None}
+            res2["retried"] = True
+            res2["first_error"] = res["error"]
+            results[name] = res2
+
     # Update state & handle failures/recoveries
     swapped = []   # [(name, old_url, new_url)]
     reverted = []  # [(name, fallback_url, original_url)]
