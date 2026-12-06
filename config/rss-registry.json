@@ -12490,6 +12490,11 @@
           },
           {
             "date": "2026-12-06",
+            "fetched": 3,
+            "selected": 1
+          },
+          {
+            "date": "2026-12-07",
             "fetched": 0,
             "selected": 0
           }
@@ -12601,6 +12606,11 @@
           },
           {
             "date": "2026-12-06",
+            "fetched": 3,
+            "selected": 0
+          },
+          {
+            "date": "2026-12-07",
             "fetched": 0,
             "selected": 0
           }
