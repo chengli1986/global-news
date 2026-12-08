@@ -74,12 +74,12 @@ python3 rss-health-check.py --email
 
 ## News Sources (54)
 
-> Authoritative list lives in `news-sources-config.json` (RSS) + `config/rss-registry.json` (categories/status). Trial-promoted feeds rotate, so this list may drift ±1–2 between README updates. Snapshot: 2026-11-15 (config 50 RSS = registry 49 production + 1 trialing, zero drift).
+> Authoritative list lives in `news-sources-config.json` (RSS) + `config/rss-registry.json` (categories/status). Trial-promoted feeds rotate, so this list may drift ±1–2 between README updates. Snapshot: 2026-12-08 (config 50 RSS = registry 48 production + 2 trialing, zero drift).
 
 **RSS/Atom (50)**, grouped by registry category:
 
 - **tech_ai** (12): Ars Technica, BBC Technology, IEEE Spectrum, MIT Technology Review, NYT Technology, Solidot, TechCrunch, The Verge, Wired, 虎嗅, 量子位, 钛媒体
-- **global_finance** (11): BBC Business, Bloomberg, Bloomberg Econ, Bloomberg Politics, CNBC, CoinDesk, Economist Business, Economist Finance, Economist Leaders, FT, NYT Business
+- **global_finance** (10): BBC Business, Bloomberg, Bloomberg Econ, Bloomberg Politics, CNBC, Economist Business, Economist Finance, Economist Leaders, FT, NYT Business (CoinDesk demoted 2026-12-08: HTTP 429 from this EC2 for 3 consecutive days, technical reason so the weekly revival probe can bring it back)
 - **vertical** (5): Economist Science, Foreign Policy, IPS News, Nautilus Magazine, ProPublica
 - **hk_sea** (5): CNA, Korea Herald, Philippine Daily Inquirer, Rappler, SCMP
 - **europe** (4): Al Jazeera English, BBC World, France24 English, Politico Europe (RFI English demoted 2026-11-15: lowest in group for 13 weeks, avg ~24% selected vs 50–90%)

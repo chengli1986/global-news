@@ -10515,7 +10515,7 @@
         "uniqueness": 0.85,
         "final": 0.886
       },
-      "status": "production",
+      "status": "rejected",
       "trial": {
         "start_date": "2026-09-01",
         "end_date": "2026-09-08",
@@ -10569,7 +10569,8 @@
       "production": {
         "keywords": [],
         "limit": 3
-      }
+      },
+      "reject_reason": "unreachable: HTTP 429 from EC2 (edge block, 3 consecutive days 12-05..12-07)"
     },
     {
       "name": "The Bulwark",
