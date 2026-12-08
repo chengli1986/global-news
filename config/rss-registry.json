@@ -10009,7 +10009,8 @@
         "uniqueness": 0.35,
         "final": 0.805
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "CBC News Top Stories",
@@ -10916,7 +10917,8 @@
         "uniqueness": 0.3,
         "final": 0.806
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "Meduza",
@@ -12893,7 +12895,8 @@
         "uniqueness": 0.5,
         "final": 0.807
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "The Tyee",
@@ -13351,7 +13354,8 @@
         "uniqueness": 0.8,
         "final": 0.807
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "Eurozine",
@@ -13617,6 +13621,408 @@
         "auto_decided": false,
         "candidate_score": 0.875
       }
+    },
+    {
+      "name": "公視新聞網",
+      "url": "https://news.pts.org.tw/xml/newsfeed.xml",
+      "language": "cn",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 25,
+        "newest_age_hours": 7.19,
+        "has_descriptions": false,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 0,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 0.31,
+        "content_depth": 0.0,
+        "authority": 0.78,
+        "uniqueness": 0.75,
+        "final": 0.681
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "法庭線 The Witness",
+      "url": "https://thewitnesshk.com/feed/",
+      "language": "cn",
+      "category": "china_depth",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 2.17,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 1115,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.7,
+        "uniqueness": 0.85,
+        "final": 0.86
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Livemint",
+      "url": "https://www.livemint.com/rss/markets",
+      "language": "en",
+      "category": "global_finance",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 35,
+        "newest_age_hours": 0.55,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 214,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 0.5,
+        "content_depth": 1.0,
+        "authority": 0.75,
+        "uniqueness": 0.65,
+        "final": 0.73
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "The Narwhal",
+      "url": "https://thenarwhal.ca/feed/",
+      "language": "en",
+      "category": "north_america",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 11,
+        "newest_age_hours": 4.55,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 166,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.68,
+        "uniqueness": 0.7,
+        "final": 0.824
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "MedTech Dive",
+      "url": "https://www.medtechdive.com/feeds/news/",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 4.78,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 148,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.7,
+        "uniqueness": 0.55,
+        "final": 0.752
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Punch Nigeria",
+      "url": "https://punchng.com/feed/",
+      "language": "en",
+      "category": "global_south",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 30,
+        "newest_age_hours": -0.84,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 248,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.62,
+        "uniqueness": 0.65,
+        "final": 0.816
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "關鍵評論網",
+      "url": "https://feeds.feedburner.com/TheNewsLens",
+      "language": "cn",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 18,
+        "newest_age_hours": 7.78,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 79,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.8,
+        "content_quality": 1.0,
+        "content_depth": 0.3,
+        "authority": 0.65,
+        "uniqueness": 0.55,
+        "final": 0.755
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "中央社國際",
+      "url": "https://feeds.feedburner.com/rsscna/intworld",
+      "language": "cn",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 1.25,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 100,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 0.5,
+        "content_depth": 0.6,
+        "authority": 0.76,
+        "uniqueness": 0.55,
+        "final": 0.713
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Brussels Signal",
+      "url": "https://brusselssignal.eu/feed/",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 12,
+        "newest_age_hours": 4.66,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 156,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.5,
+        "uniqueness": 0.45,
+        "final": 0.72
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Emerging Europe",
+      "url": "https://emerging-europe.com/feed/",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 37.51,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 433,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.8,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.55,
+        "uniqueness": 0.65,
+        "final": 0.745
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "The Wire China",
+      "url": "https://www.thewirechina.com/feed/",
+      "language": "en",
+      "category": "vertical",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 50,
+        "newest_age_hours": 7.76,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 255,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.78,
+        "uniqueness": 0.75,
+        "final": 0.854
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Healio",
+      "url": "https://www.healio.com/sws/feed/news/cardiology",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 2.92,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 593,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.65,
+        "uniqueness": 0.55,
+        "final": 0.757
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Medical Xpress",
+      "url": "https://medicalxpress.com/rss-feed/",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 30,
+        "newest_age_hours": 0.26,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": true,
+        "avg_description_length": 368,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 0.69,
+        "content_depth": 1.0,
+        "authority": 0.55,
+        "uniqueness": 0.4,
+        "final": 0.667
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Canary Media",
+      "url": "https://www.canarymedia.com/rss.rss",
+      "language": "en",
+      "category": "vertical",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 100,
+        "newest_age_hours": 11.76,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 316,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.7,
+        "uniqueness": 0.8,
+        "final": 0.792
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     }
   ]
 }
