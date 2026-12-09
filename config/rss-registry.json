@@ -12474,10 +12474,10 @@
         "uniqueness": 0.75,
         "final": 0.905
       },
-      "status": "trialing",
+      "status": "rejected",
       "trial": {
         "start_date": "2026-12-03",
-        "end_date": null,
+        "end_date": "2026-12-10",
         "report_sent": false,
         "daily_stats": [
           {
@@ -12512,12 +12512,17 @@
           },
           {
             "date": "2026-12-09",
+            "fetched": 3,
+            "selected": 1
+          },
+          {
+            "date": "2026-12-10",
             "fetched": 0,
             "selected": 0
           }
         ],
-        "outcome": null,
-        "auto_decided": false,
+        "outcome": "auto-removed",
+        "auto_decided": true,
         "candidate_score": 0.905
       }
     },
@@ -12638,6 +12643,11 @@
           },
           {
             "date": "2026-12-09",
+            "fetched": 3,
+            "selected": 0
+          },
+          {
+            "date": "2026-12-10",
             "fetched": 0,
             "selected": 0
           }
@@ -13634,6 +13644,11 @@
           },
           {
             "date": "2026-12-09",
+            "fetched": 3,
+            "selected": 3
+          },
+          {
+            "date": "2026-12-10",
             "fetched": 0,
             "selected": 0
           }

@@ -322,13 +322,6 @@
         "limit": 3
       },
       {
-        "name": "Irish Times",
-        "url": "https://www.irishtimes.com/arc/outboundfeeds/feed-irish-news/?outputType=xml",
-        "keywords": [],
-        "limit": 3,
-        "trial": true
-      },
-      {
         "name": "Pew Research Center",
         "url": "https://www.pewresearch.org/feed/",
         "keywords": [],
