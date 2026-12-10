@@ -322,15 +322,15 @@
         "limit": 3
       },
       {
-        "name": "Pew Research Center",
-        "url": "https://www.pewresearch.org/feed/",
+        "name": "The Block",
+        "url": "https://www.theblock.co/rss.xml",
         "keywords": [],
         "limit": 3,
         "trial": true
       },
       {
-        "name": "The Block",
-        "url": "https://www.theblock.co/rss.xml",
+        "name": "Mongabay",
+        "url": "https://news.mongabay.com/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
