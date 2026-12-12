@@ -14556,7 +14556,384 @@
         "uniqueness": 0.35,
         "final": 0.64
       },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Naked Capitalism",
+      "url": "https://www.nakedcapitalism.com/feed",
+      "language": "en",
+      "category": "global_finance",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 8.35,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 150,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.62,
+        "uniqueness": 0.55,
+        "final": 0.776
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "PIIE",
+      "url": "https://www.piie.com/rss/update.xml",
+      "language": "en",
+      "category": "global_finance",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 55.0,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 570,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.83,
+        "uniqueness": 0.72,
+        "final": 0.751
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Phenomenal World",
+      "url": "https://www.phenomenalworld.org/feed/",
+      "language": "en",
+      "category": "vertical",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 24,
+        "newest_age_hours": 68.64,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 388,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.2,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.72,
+        "uniqueness": 0.75,
+        "final": 0.746
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Asia Sentinel",
+      "url": "https://www.asiasentinel.com/feed",
+      "language": "en",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 14.75,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 98,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 0.5,
+        "content_depth": 0.3,
+        "authority": 0.62,
+        "uniqueness": 0.62,
+        "final": 0.655
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "獨立媒體 InMedia HK",
+      "url": "https://www.inmediahk.net/rss.xml",
+      "language": "cn",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 15,
+        "newest_age_hours": 28.34,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 1236,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.6,
+        "uniqueness": 0.78,
+        "final": 0.694
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "水瓶纪元",
+      "url": "https://aquariuseras.substack.com/feed",
+      "language": "cn",
+      "category": "china_depth",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 122.45,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 817,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.0,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.6,
+        "uniqueness": 0.8,
+        "final": 0.643
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Canada's National Observer",
+      "url": "https://www.nationalobserver.com/front/rss",
+      "language": "en",
+      "category": "north_america",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 25,
+        "newest_age_hours": 8.05,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 187,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.7,
+        "uniqueness": 0.62,
+        "final": 0.756
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "PharmaVoice",
+      "url": "https://www.pharmavoice.com/feeds/news/",
+      "language": "en",
+      "category": "healthcare",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 46.73,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 135,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.8,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.66,
+        "uniqueness": 0.5,
+        "final": 0.701
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Folha de S.Paulo English",
+      "url": "https://feeds.folha.uol.com.br/internacional/en/world/rss091.xml",
+      "language": "en",
+      "category": "global_south",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 15,
+        "newest_age_hours": 100.0,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 429,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.0,
+        "content_quality": 0.81,
+        "content_depth": 1.0,
+        "authority": 0.82,
+        "uniqueness": 0.85,
+        "final": 0.699
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Techpolicy.press",
+      "url": "https://www.techpolicy.press/rss/feed.xml",
+      "language": "en",
+      "category": "tech_ai",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 4243,
+        "newest_age_hours": 30.11,
+        "has_descriptions": false,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 0,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.5,
+        "content_quality": 0.0,
+        "content_depth": 0.0,
+        "authority": 0.7,
+        "uniqueness": 0.72,
+        "final": 0.529
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Mail & Guardian",
+      "url": "https://mg.co.za/rss/",
+      "language": "en",
+      "category": "global_south",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 50,
+        "newest_age_hours": 3.25,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 197,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 0.5,
+        "content_depth": 0.6,
+        "authority": 0.8,
+        "uniqueness": 0.68,
+        "final": 0.751
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "swissinfo.ch",
+      "url": "https://cdn.prod.swi-services.ch/rss/eng/rssxml/latest-news/rss",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 30,
+        "newest_age_hours": 8.67,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 978,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.8,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.77,
+        "uniqueness": 0.55,
+        "final": 0.811
+      },
       "status": "discovered"
+    },
+    {
+      "name": "New Naratif",
+      "url": "https://newnaratif.com/feed/",
+      "language": "en",
+      "category": "hk_sea",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 88.27,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 291,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.58,
+        "uniqueness": 0.7,
+        "final": 0.719
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     }
   ]
 }
