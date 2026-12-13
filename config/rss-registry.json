@@ -11872,7 +11872,8 @@
         "uniqueness": 0.75,
         "final": 0.812
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "The Dispatch",
@@ -14367,7 +14368,8 @@
         "uniqueness": 0.55,
         "final": 0.812
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "Healthcare Dive",
@@ -14914,7 +14916,8 @@
         "uniqueness": 0.55,
         "final": 0.811
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "New Naratif",
@@ -14941,6 +14944,409 @@
         "authority": 0.58,
         "uniqueness": 0.7,
         "final": 0.719
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "DutchNews.nl",
+      "language": "en",
+      "category": "europe",
+      "url": "https://www.dutchnews.nl/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 52.55,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 118,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.66,
+        "uniqueness": 0.65,
+        "final": 0.733
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "NL Times",
+      "language": "en",
+      "category": "europe",
+      "url": "https://nltimes.nl/rssfeed2",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": null,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 157,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.0,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.6,
+        "uniqueness": 0.55,
+        "final": 0.573
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "SCOTUSblog",
+      "language": "en",
+      "category": "north_america",
+      "url": "https://www.scotusblog.com/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 25,
+        "newest_age_hours": 45.45,
+        "has_descriptions": false,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 50,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.5,
+        "content_quality": 0.5,
+        "content_depth": 0.3,
+        "authority": 0.84,
+        "uniqueness": 0.7,
+        "final": 0.692
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Just Security",
+      "language": "en",
+      "category": "north_america",
+      "url": "https://www.justsecurity.org/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 15.23,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 271,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.82,
+        "uniqueness": 0.62,
+        "final": 0.85
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Government Executive",
+      "language": "en",
+      "category": "north_america",
+      "url": "https://www.govexec.com/rss/all/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 24,
+        "newest_age_hours": 45.17,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 159,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.72,
+        "uniqueness": 0.55,
+        "final": 0.751
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "The Record from Recorded Future",
+      "language": "en",
+      "category": "tech_ai",
+      "url": "https://therecord.media/feed",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 5,
+        "newest_age_hours": 46.9,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": true,
+        "avg_description_length": 187,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.8,
+        "content_quality": 0.69,
+        "content_depth": 0.6,
+        "authority": 0.76,
+        "uniqueness": 0.68,
+        "final": 0.737
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "BleepingComputer",
+      "language": "en",
+      "category": "tech_ai",
+      "url": "https://www.bleepingcomputer.com/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 15,
+        "newest_age_hours": 4.83,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 215,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.74,
+        "uniqueness": 0.68,
+        "final": 0.838
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Semiconductor Engineering",
+      "language": "en",
+      "category": "tech_ai",
+      "url": "https://semiengineering.com/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 60.24,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 242,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.74,
+        "uniqueness": 0.75,
+        "final": 0.777
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "The Business Times Singapore",
+      "language": "en",
+      "category": "global_finance",
+      "url": "https://www.businesstimes.com.sg/rss/top-stories",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 9,
+        "newest_age_hours": 16.26,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 102,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.75,
+        "uniqueness": 0.55,
+        "final": 0.815
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "思想坦克",
+      "language": "cn",
+      "category": "china_depth",
+      "url": "https://voicettank.org/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 59.31,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 169,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.62,
+        "uniqueness": 0.72,
+        "final": 0.735
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Construction Physics",
+      "language": "en",
+      "category": "vertical",
+      "url": "https://www.construction-physics.com/feed",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 31.23,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": false,
+        "avg_description_length": 157,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.5,
+        "content_quality": 0.81,
+        "content_depth": 0.6,
+        "authority": 0.72,
+        "uniqueness": 0.75,
+        "final": 0.744
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Asterisk Magazine",
+      "language": "en",
+      "category": "vertical",
+      "url": "https://asteriskmag.com/feed",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 68.26,
+        "has_descriptions": true,
+        "has_authors": false,
+        "has_categories": false,
+        "avg_description_length": 65,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.2,
+        "content_quality": 0.5,
+        "content_depth": 0.3,
+        "authority": 0.66,
+        "uniqueness": 0.6,
+        "final": 0.573
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "Colombia Reports",
+      "language": "en",
+      "category": "global_south",
+      "url": "https://colombiareports.com/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 10,
+        "newest_age_hours": 53.94,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 442,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 0.5,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.6,
+        "uniqueness": 0.75,
+        "final": 0.735
+      },
+      "status": "rejected",
+      "reject_reason": "pool-cap"
+    },
+    {
+      "name": "New Lines Magazine",
+      "language": "en",
+      "category": "global_south",
+      "url": "https://newlinesmag.com/feed/",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 20,
+        "newest_age_hours": 56.31,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 344,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 0.2,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.78,
+        "uniqueness": 0.7,
+        "final": 0.754
       },
       "status": "rejected",
       "reject_reason": "pool-cap"
