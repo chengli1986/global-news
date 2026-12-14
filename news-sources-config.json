@@ -325,12 +325,18 @@
         "name": "The Block",
         "url": "https://www.theblock.co/rss.xml",
         "keywords": [],
-        "limit": 3,
-        "trial": true
+        "limit": 3
       },
       {
         "name": "Mongabay",
         "url": "https://news.mongabay.com/feed/",
+        "keywords": [],
+        "limit": 3,
+        "trial": true
+      },
+      {
+        "name": "ANSA English",
+        "url": "https://www.ansa.it/english/news/english_nr_rss.xml",
         "keywords": [],
         "limit": 3,
         "trial": true

@@ -13524,6 +13524,11 @@
           },
           {
             "date": "2026-12-14",
+            "fetched": 3,
+            "selected": 1
+          },
+          {
+            "date": "2026-12-15",
             "fetched": 0,
             "selected": 0
           }
@@ -13674,10 +13679,10 @@
         "uniqueness": 0.85,
         "final": 0.875
       },
-      "status": "trialing",
+      "status": "production",
       "trial": {
         "start_date": "2026-12-08",
-        "end_date": null,
+        "end_date": "2026-12-15",
         "report_sent": false,
         "daily_stats": [
           {
@@ -13712,13 +13717,22 @@
           },
           {
             "date": "2026-12-14",
+            "fetched": 3,
+            "selected": 3
+          },
+          {
+            "date": "2026-12-15",
             "fetched": 0,
             "selected": 0
           }
         ],
-        "outcome": null,
-        "auto_decided": false,
+        "outcome": "auto-graduated",
+        "auto_decided": true,
         "candidate_score": 0.875
+      },
+      "production": {
+        "keywords": [],
+        "limit": 3
       }
     },
     {
@@ -15478,7 +15492,16 @@
         "uniqueness": 0.72,
         "final": 0.89
       },
-      "status": "discovered"
+      "status": "trialing",
+      "trial": {
+        "start_date": "2026-12-15",
+        "end_date": null,
+        "report_sent": false,
+        "daily_stats": [],
+        "outcome": null,
+        "auto_decided": false,
+        "candidate_score": 0.89
+      }
     },
     {
       "name": "The Local Germany",
