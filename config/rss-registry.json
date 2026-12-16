@@ -13534,6 +13534,11 @@
           },
           {
             "date": "2026-12-16",
+            "fetched": 3,
+            "selected": 0
+          },
+          {
+            "date": "2026-12-17",
             "fetched": 0,
             "selected": 0
           }
@@ -15510,6 +15515,11 @@
           },
           {
             "date": "2026-12-16",
+            "fetched": 3,
+            "selected": 0
+          },
+          {
+            "date": "2026-12-17",
             "fetched": 0,
             "selected": 0
           }
