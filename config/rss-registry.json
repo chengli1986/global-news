@@ -13243,7 +13243,16 @@
         "uniqueness": 0.7,
         "final": 0.88
       },
-      "status": "discovered"
+      "status": "trialing",
+      "trial": {
+        "start_date": "2026-12-18",
+        "end_date": null,
+        "report_sent": false,
+        "daily_stats": [],
+        "outcome": null,
+        "auto_decided": false,
+        "candidate_score": 0.88
+      }
     },
     {
       "name": "MarkTechPost",
@@ -13501,10 +13510,10 @@
         "uniqueness": 0.85,
         "final": 0.91
       },
-      "status": "trialing",
+      "status": "rejected",
       "trial": {
         "start_date": "2026-12-11",
-        "end_date": null,
+        "end_date": "2026-12-18",
         "report_sent": false,
         "daily_stats": [
           {
@@ -13539,12 +13548,17 @@
           },
           {
             "date": "2026-12-17",
+            "fetched": 3,
+            "selected": 1
+          },
+          {
+            "date": "2026-12-18",
             "fetched": 0,
             "selected": 0
           }
         ],
-        "outcome": null,
-        "auto_decided": false,
+        "outcome": "auto-removed",
+        "auto_decided": true,
         "candidate_score": 0.91
       }
     },
@@ -15520,6 +15534,11 @@
           },
           {
             "date": "2026-12-17",
+            "fetched": 3,
+            "selected": 2
+          },
+          {
+            "date": "2026-12-18",
             "fetched": 0,
             "selected": 0
           }
