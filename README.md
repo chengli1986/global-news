@@ -287,3 +287,10 @@ This repo includes a `.claude/CLAUDE.md` with repo-specific context for [Claude 
 ## License
 
 MIT
+
+### Trial gate follows the send frequency (2026-12-18)
+`rss-trial-manager.py` keeps a 7-day trial when `selected >= keep_gate()[0]` and `days_with_content >= 4`.
+`keep_gate()` scales the baseline (10 selected at 3 sends/day) by `SENDS_PER_DAY` (now 1 → 4 selected). The anomaly
+marker (`fetch_anomaly_limit()` = 3 × sends × 2) and the "每日 N 次" wording in the trial emails use the same constant.
+`SENDS_PER_DAY` is NOT read from crontab: **if the send frequency changes, change it too.**
+Past decisions are not recomputed; re-trial a removed source with `rss-trial-manager.py retry "<name>"`.
