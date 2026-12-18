@@ -69,6 +69,12 @@ def keep_gate() -> tuple:
     return max(1, min_selected), MIN_DAYS_WITH_CONTENT
 
 
+def fetch_cadence_text() -> str:
+    """One wording of the fetch cadence for every trial email: sends/day, per-send cap, daily maximum."""
+    return (f"每日 {SENDS_PER_DAY} 次，每次上限 {ARTICLES_PER_SEND} 篇，"
+            f"每日最多 {SENDS_PER_DAY * ARTICLES_PER_SEND} 篇")
+
+
 def fetch_anomaly_limit() -> int:
     """A day with more fetches than this is flagged (*): nominal max per day x tolerance."""
     return ARTICLES_PER_SEND * SENDS_PER_DAY * ANOMALY_TOLERANCE
@@ -427,7 +433,7 @@ From: RSS Trial Manager <no-reply@163.com>
 
 <h3 style="color:#333;margin-top:0;">{TRIAL_DAYS} 天贡献统计</h3>
 <p style="color:#555;font-size:13px;margin-top:0;">
-  <strong>抓取数</strong>：每次 news 发送时（每日 {SENDS_PER_DAY} 次）从该源拉取的文章数，配置上限为 {ARTICLES_PER_SEND} 篇/次。<br>
+  <strong>抓取数</strong>：每次 news 发送时从该源拉取的文章数（{fetch_cadence_text()}）。<br>
   <strong>入选数</strong>：通过 LLM 分类过滤、去重、配额竞争后真正出现在摘要邮件中的文章数。<br>
   入选率反映该源在竞争 100 篇文章配额时的实际贡献价值，并非越高越好，而是要稳定。
 </p>
@@ -583,7 +589,7 @@ To: {mail_to}
 
 <h3 style="margin-bottom:4px;">{TRIAL_DAYS} 天贡献统计</h3>
 <p style="color:#555;font-size:13px;margin-top:0;">
-  <strong>抓取数</strong>：每次 news 发送（每日 {SENDS_PER_DAY} 次）从该源拉取的文章数，每次上限 {ARTICLES_PER_SEND} 篇。<br>
+  <strong>抓取数</strong>：每次 news 发送从该源拉取的文章数（{fetch_cadence_text()}）。<br>
   <strong>入选数</strong>：经 LLM 分类 + 去重 + 地区配额竞争后真正出现在邮件中的文章数。<br>
   入选率衡量该源在 40 个源中的实际竞争力，稳定且高于 50% 是理想状态。
 </p>
