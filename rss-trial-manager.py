@@ -17,6 +17,7 @@ CLI:
 """
 
 import json
+import math
 import os
 import subprocess
 import sys
@@ -43,10 +44,42 @@ ENV_FILE = os.path.expanduser("~/.stock-monitor.env")
 
 PROMOTE_THRESHOLD = 0.85  # lowered from 0.90 (Apr 29) — let the trial system itself test edge candidates rather than relying on score alone
 TRIAL_DAYS = 7
-AUTO_KEEP_MIN_SELECTED = 10  # volume gate: total articles selected over 7-day trial (scaled from 5/3d, mirrors GMIA 7-day window)
+AUTO_KEEP_MIN_SELECTED = 10  # volume gate at the BASELINE of 3 sends/day (chosen 2026-12-18 as the reference; see keep_gate)
 MIN_DAYS_WITH_CONTENT = 4   # distribution gate: trial must produce on ≥ N distinct days (mirrors GMIA ≥4/7d)
                             # (Apr 30: prevents promoting bursty sources that pass volume on a single spike day —
                             # Politico Europe trial 2026-04-26→29 had 3 selected on day 1 + 0 on days 2–3)
+# How many news sends per day feed the trial log. The volume gate and the anomaly
+# marker scale with it. Source: crontab, only global-news-12 (12:15 BJT) has run
+# since 2026-06-18 (the 00/08/16 entries are commented `#REDUCED(2026-06-18 1x/day)`).
+# It is NOT read from crontab on purpose; if the send frequency changes, change this
+# constant too (see README, "Trial gate").
+SENDS_PER_DAY = 1
+BASELINE_SENDS_PER_DAY = 3     # AUTO_KEEP_MIN_SELECTED is defined at this frequency
+ARTICLES_PER_SEND = 3          # per-source cap per send
+ANOMALY_TOLERANCE = 2          # a day fetching more than 2x the nominal maximum is flagged
+
+
+def keep_gate() -> tuple:
+    """(min_selected, min_days) a 7-day trial must reach to be kept.
+
+    min_selected scales with the send frequency: 10 at 3 sends/day (the baseline),
+    4 at 1 send/day. min_days stays MIN_DAYS_WITH_CONTENT. Read at call time so
+    tests can patch SENDS_PER_DAY."""
+    min_selected = math.ceil(AUTO_KEEP_MIN_SELECTED * SENDS_PER_DAY / BASELINE_SENDS_PER_DAY)
+    return max(1, min_selected), MIN_DAYS_WITH_CONTENT
+
+
+def fetch_cadence_text() -> str:
+    """One wording of the fetch cadence for every trial email: sends/day, per-send cap, daily maximum."""
+    return (f"每日 {SENDS_PER_DAY} 次，每次上限 {ARTICLES_PER_SEND} 篇，"
+            f"每日最多 {SENDS_PER_DAY * ARTICLES_PER_SEND} 篇")
+
+
+def fetch_anomaly_limit() -> int:
+    """A day with more fetches than this is flagged (*): nominal max per day x tolerance."""
+    return ARTICLES_PER_SEND * SENDS_PER_DAY * ANOMALY_TOLERANCE
+
+
 MAX_CONCURRENT_TRIALS = 2   # how many trials may run simultaneously; promote loop stops when reached
 BJT = timezone(timedelta(hours=8))
 
@@ -282,14 +315,15 @@ def _build_score_rows(scores: dict) -> str:
     return rows
 
 
-def _build_stats_rows(stats: list, normal_daily_limit: int = 3) -> str:
+def _build_stats_rows(stats: list, normal_daily_limit: int = None) -> str:
     rows = ""
     for d in stats:
         date = _html_escape(d.get("date", ""))
         fetched = d.get("fetched", 0)
         selected = d.get("selected", 0)
         rate = f"{selected/fetched*100:.0f}%" if fetched > 0 else "—"
-        anomaly = fetched > normal_daily_limit * 2
+        limit = fetch_anomaly_limit() if normal_daily_limit is None else normal_daily_limit * ANOMALY_TOLERANCE
+        anomaly = fetched > limit
         note = " <span style='color:#f57c00;font-size:11px;'>*</span>" if anomaly else ""
         rows += (
             f"<tr>"
@@ -315,7 +349,7 @@ def generate_report_html(trial: dict) -> str:
     total_fetched = sum(d.get("fetched", 0) for d in stats)
     total_selected = sum(d.get("selected", 0) for d in stats)
     overall_rate = f"{total_selected/total_fetched*100:.0f}%" if total_fetched > 0 else "—"
-    has_anomaly = any(d.get("fetched", 0) > 6 for d in stats)
+    has_anomaly = any(d.get("fetched", 0) > fetch_anomaly_limit() for d in stats)
 
     candidate = _load_candidate_detail(trial.get("url", ""))
     scores = candidate.get("scores", {})
@@ -399,7 +433,7 @@ From: RSS Trial Manager <no-reply@163.com>
 
 <h3 style="color:#333;margin-top:0;">{TRIAL_DAYS} 天贡献统计</h3>
 <p style="color:#555;font-size:13px;margin-top:0;">
-  <strong>抓取数</strong>：每次 news 发送时（每日 3 次）从该源拉取的文章数，配置上限为 3 篇/次。<br>
+  <strong>抓取数</strong>：每次 news 发送时从该源拉取的文章数（{fetch_cadence_text()}）。<br>
   <strong>入选数</strong>：通过 LLM 分类过滤、去重、配额竞争后真正出现在摘要邮件中的文章数。<br>
   入选率反映该源在竞争 100 篇文章配额时的实际贡献价值，并非越高越好，而是要稳定。
 </p>
@@ -467,8 +501,9 @@ def _render_auto_decision_html(trial: dict, kept: bool, total_selected: int,
     now_str = datetime.now(BJT).strftime("%Y-%m-%d %H:%M BJT")
     decision_color = "#2e7d32" if kept else "#c62828"
     decision_label = "✅ 自动保留" if kept else "❌ 自动移除"
+    min_selected, min_days = keep_gate()
     gate_summary = (
-        f"保留门槛：≥ {AUTO_KEEP_MIN_SELECTED} 篇入选 + ≥ {MIN_DAYS_WITH_CONTENT} 天有产出"
+        f"保留门槛：≥ {min_selected} 篇入选 + ≥ {min_days} 天有产出（按每日 {SENDS_PER_DAY} 次发信折算）"
     )
 
     if kept:
@@ -479,15 +514,15 @@ def _render_auto_decision_html(trial: dict, kept: bool, total_selected: int,
             f"说明该源在与其他 40 个源的配额竞争中持续有贡献，内容质量达标。"
         )
     else:
-        volume_ok = total_selected >= AUTO_KEEP_MIN_SELECTED
-        distribution_ok = days_with_content >= MIN_DAYS_WITH_CONTENT
+        volume_ok = total_selected >= min_selected
+        distribution_ok = days_with_content >= min_days
         fail_bits = []
         if not volume_ok:
-            fail_bits.append(f"入选数 {total_selected} 篇 < {AUTO_KEEP_MIN_SELECTED} 篇")
+            fail_bits.append(f"入选数 {total_selected} 篇 < {min_selected} 篇")
         if not distribution_ok:
             fail_bits.append(
                 f"产出天数 {days_with_content}/{len(stats)} 天 < "
-                f"{MIN_DAYS_WITH_CONTENT} 天")
+                f"{min_days} 天")
         decision_reason = (
             f"{TRIAL_DAYS} 天内 <strong>{total_selected}</strong> 篇文章入选，"
             f"覆盖 <strong>{days_with_content}</strong> 天有产出。"
@@ -519,7 +554,7 @@ def _render_auto_decision_html(trial: dict, kept: bool, total_selected: int,
 </table>"""
 
     stats_rows = _build_stats_rows(stats)
-    has_anomaly = any(d.get("fetched", 0) > 6 for d in stats)
+    has_anomaly = any(d.get("fetched", 0) > fetch_anomaly_limit() for d in stats)
     anomaly_note = ""
     if has_anomaly:
         anomaly_note = (
@@ -554,7 +589,7 @@ To: {mail_to}
 
 <h3 style="margin-bottom:4px;">{TRIAL_DAYS} 天贡献统计</h3>
 <p style="color:#555;font-size:13px;margin-top:0;">
-  <strong>抓取数</strong>：每次 news 发送（每日 3 次）从该源拉取的文章数，每次上限 3 篇。<br>
+  <strong>抓取数</strong>：每次 news 发送从该源拉取的文章数（{fetch_cadence_text()}）。<br>
   <strong>入选数</strong>：经 LLM 分类 + 去重 + 地区配额竞争后真正出现在邮件中的文章数。<br>
   入选率衡量该源在 40 个源中的实际竞争力，稳定且高于 50% 是理想状态。
 </p>
@@ -699,27 +734,28 @@ def cmd_run() -> None:
         if elapsed_days >= TRIAL_DAYS and not trial.get("auto_decided"):
             total_selected = sum(d.get("selected", 0) for d in stats)
             days_with_content = sum(1 for d in stats if d.get("selected", 0) > 0)
-            volume_ok = total_selected >= AUTO_KEEP_MIN_SELECTED
-            distribution_ok = days_with_content >= MIN_DAYS_WITH_CONTENT
+            min_selected, min_days = keep_gate()
+            volume_ok = total_selected >= min_selected
+            distribution_ok = days_with_content >= min_days
             kept = volume_ok and distribution_ok
             outcome = "auto-graduated" if kept else "auto-removed"
             if kept:
                 graduate_trial_in_config(name)
                 _reg.set_production_config(registry, name, keywords=[], limit=3)
                 print(f"[trial-manager] Auto-keep '{name}' "
-                      f"({total_selected} selected >= {AUTO_KEEP_MIN_SELECTED}, "
+                      f"({total_selected} selected >= {min_selected}, "
                       f"{days_with_content}/{len(stats)} days with content "
-                      f">= {MIN_DAYS_WITH_CONTENT})")
+                      f">= {min_days})")
             else:
                 remove_trial_from_config(name)
                 fail_reasons = []
                 if not volume_ok:
                     fail_reasons.append(
-                        f"volume {total_selected} < {AUTO_KEEP_MIN_SELECTED}")
+                        f"volume {total_selected} < {min_selected}")
                 if not distribution_ok:
                     fail_reasons.append(
                         f"distribution {days_with_content} < "
-                        f"{MIN_DAYS_WITH_CONTENT} days")
+                        f"{min_days} days")
                 print(f"[trial-manager] Auto-remove '{name}' "
                       f"({'; '.join(fail_reasons)})")
             _reg.end_trial(registry, name, outcome=outcome, kept=kept, today=today)

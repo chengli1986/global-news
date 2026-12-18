@@ -894,7 +894,15 @@ class TestStrictAutoKeepThresholds(unittest.TestCase):
     Either gate failing → auto-remove. Distribution gate prevents promoting
     sources that pass the volume gate via a single bursty day (Politico Europe
     pattern: 3 articles all on day 1, 0 on days 2-3 under old rules).
-    Trial window extended to 7 days (mirrors GMIA ≥4/7d gate)."""
+    Trial window extended to 7 days (mirrors GMIA ≥4/7d gate).
+
+    These cases describe the BASELINE (3 sends/day → 10 篇); the production default
+    is 1 send/day (see TestKeepGateBySendsPerDay), so they pin SENDS_PER_DAY = 3."""
+
+    def setUp(self):
+        p = patch.object(tm, "SENDS_PER_DAY", 3)
+        p.start()
+        self.addCleanup(p.stop)
 
     def test_constants_match_strict_thresholds(self):
         self.assertEqual(tm.AUTO_KEEP_MIN_SELECTED, 10)
@@ -1022,6 +1030,132 @@ class TestStrictAutoKeepThresholds(unittest.TestCase):
         )
         self.assertIn("≥ 10", html, "volume threshold (10 篇) must appear")
         self.assertIn("≥ 4", html, "distribution threshold (4 天) must appear")
+
+
+# ── gate scales with sends per day (2026-12-18) ───────────────────────────────
+
+def _fetched_log(h, name, per_day):
+    """One log line per day for the 7 trial days; per_day = [(fetched, selected)] * 7."""
+    with open(h.log_path, "w") as f:
+        for i, (fe, se) in enumerate(per_day):
+            f.write(json.dumps({"ts": f"{_days_ago(7 - i)}T12:16:00+08:00", "source": name,
+                                "fetched": fe, "selected": se}) + "\n")
+
+
+class TestKeepGateBySendsPerDay(unittest.TestCase):
+
+    def test_gate_values(self):
+        with patch.object(tm, "SENDS_PER_DAY", 3):
+            self.assertEqual(tm.keep_gate(), (10, 4))
+        with patch.object(tm, "SENDS_PER_DAY", 1):
+            self.assertEqual(tm.keep_gate(), (4, 4))
+        self.assertEqual(tm.SENDS_PER_DAY, 1, "production default follows crontab (1 send/day)")
+
+    def test_mongabay_numbers_pass_at_one_send_and_fail_at_three(self):
+        """4 selected on 4 days: kept at 1 send/day, removed at the 3-send baseline."""
+        outcomes = {}
+        for sends in (1, 3):
+            with tempfile.TemporaryDirectory() as d, patch.object(tm, "SENDS_PER_DAY", sends):
+                h = _CmdRunHarness(d)
+                _fetched_log(h, "Mongabay", [(3, 0), (3, 1), (3, 0), (3, 1), (3, 1), (3, 0), (3, 1)])
+                h.write_registry([_trialing("Mongabay", "https://m.com/f", category="vertical", start_days_ago=8)])
+                _run_cmd_run(h)
+                outcomes[sends] = {s["name"]: s["status"] for s in h.read_registry()["sources"]}["Mongabay"]
+        self.assertEqual(outcomes, {1: "production", 3: "rejected"})
+
+    def test_decision_and_email_use_the_same_gate(self):
+        """Full chain cmd_run -> send_auto_decision_email -> render: the stored outcome,
+        the subject's kept flag, the threshold digits and the reason all agree."""
+        for sends, expect_kept, gate_text in ((1, True, "≥ 4 篇入选"), (3, False, "≥ 10 篇入选")):
+            seen = {}
+            with tempfile.TemporaryDirectory() as d, patch.object(tm, "SENDS_PER_DAY", sends):
+                h = _CmdRunHarness(d)
+                _fetched_log(h, "Edge", [(3, 1), (3, 1), (3, 1), (3, 1), (3, 0), (3, 0), (3, 0)])
+                h.write_registry([_trialing("Edge", "https://e.com/f", category="europe", start_days_ago=8)])
+
+                def fake_send(trial, kept, total_selected, _seen=seen):
+                    _seen["html"] = tm._render_auto_decision_html(
+                        trial, kept, total_selected, smtp_user="b@x", mail_to="u@x")
+                    _seen["kept"] = kept
+                    return True
+                with contextlib.ExitStack() as stack:
+                    for p in h.patch_all():
+                        stack.enter_context(p)
+                    stack.enter_context(patch.object(tm, "send_auto_decision_email", fake_send))
+                    tm.cmd_run()
+                status = {s["name"]: s["status"] for s in h.read_registry()["sources"]}["Edge"]
+            self.assertEqual(status == "production", expect_kept, sends)
+            self.assertEqual(seen["kept"], expect_kept)
+            self.assertIn(gate_text, seen["html"])
+            self.assertIn(f"每日 {sends} 次", seen["html"])
+            if not expect_kept:
+                self.assertIn("入选数 4 篇 < 10 篇", seen["html"])
+            else:
+                self.assertNotIn("未达保留标准", seen["html"])
+
+    def test_real_send_path_one_send_per_day_rejection(self):
+        """cmd_run -> the REAL send_auto_decision_email -> render, with only SMTP (curl) stubbed:
+        a 1-send/day source with 3 selected is removed and the mail it sends says so with the
+        1-send gate (4 篇), not the 10 篇 baseline."""
+        sent = {}
+
+        def fake_run(cmd, **kw):
+            sent["eml"] = open(cmd[cmd.index("--upload-file") + 1], encoding="utf-8").read()
+            return MagicMock(returncode=0, stderr="")
+        with tempfile.TemporaryDirectory() as d, patch.object(tm, "SENDS_PER_DAY", 1):
+            h = _CmdRunHarness(d)
+            _fetched_log(h, "Short", [(3, 1), (3, 1), (3, 1), (3, 0), (3, 0), (3, 0), (3, 0)])
+            h.write_registry([_trialing("Short", "https://s.com/f", category="europe", start_days_ago=8)])
+            with contextlib.ExitStack() as stack:
+                for p in h.patch_all()[:-1]:        # the last patch is the send_auto_decision_email mock
+                    stack.enter_context(p)
+                stack.enter_context(patch.object(tm, "_load_env", lambda: {"SMTP_USER": "b@x", "SMTP_PASS": "p", "MAIL_TO": "u@x"}))
+                stack.enter_context(patch.object(tm.subprocess, "run", fake_run))
+                tm.cmd_run()
+            status = {s["name"]: s["status"] for s in h.read_registry()["sources"]}["Short"]
+        self.assertEqual(status, "rejected")
+        eml = sent["eml"]
+        self.assertIn("自动移除", eml)
+        self.assertIn("入选数 3 篇 < 4 篇", eml)
+        self.assertIn("≥ 4 篇入选", eml)
+        self.assertNotIn("10 篇", eml)
+
+    def test_reports_say_the_actual_send_frequency(self):
+        trial = {"name": "N", "url": "https://n.com/f", "category": "x", "language": "en",
+                 "scores": {"final": 0.9},
+                 "trial": {"start_date": "2026-12-11", "end_date": "2026-12-18", "candidate_score": 0.9,
+                           "daily_stats": [{"date": "2026-12-11", "fetched": 3, "selected": 1}]}}
+        with patch.object(tm, "SENDS_PER_DAY", 1):
+            for html in (tm.generate_report_html(trial),
+                         tm._render_auto_decision_html(trial, True, 4, smtp_user="b@x", mail_to="u@x")):
+                self.assertIn("每日 1 次，每次上限 3 篇，每日最多 3 篇", html)
+                self.assertNotIn("每日 3 次", html)
+        with patch.object(tm, "SENDS_PER_DAY", 3):
+            for html in (tm.generate_report_html(trial),
+                         tm._render_auto_decision_html(trial, True, 4, smtp_user="b@x", mail_to="u@x")):
+                self.assertIn("每日 3 次，每次上限 3 篇，每日最多 9 篇", html)
+
+    def test_anomaly_marker_and_footnote_switch_together_at_the_boundary(self):
+        def render(sends, fetched):
+            trial = {"name": "N", "url": "https://n.com/f", "category": "x", "language": "en",
+                     "scores": {"final": 0.9},
+                     "trial": {"start_date": "2026-12-11", "end_date": "2026-12-18", "candidate_score": 0.9,
+                               "daily_stats": [{"date": "2026-12-11", "fetched": fetched, "selected": 1}]}}
+            with patch.object(tm, "SENDS_PER_DAY", sends):
+                normal = tm.generate_report_html(trial)
+                auto = tm._render_auto_decision_html(trial, True, 4, smtp_user="b@x", mail_to="u@x")
+            return normal, auto
+        for sends, limit in ((1, 6), (3, 18)):
+            with patch.object(tm, "SENDS_PER_DAY", sends):
+                self.assertEqual(tm.fetch_anomaly_limit(), limit)
+            for fetched, flagged in ((limit, False), (limit + 1, True)):
+                for html in render(sends, fetched):
+                    self.assertEqual("color:#f57c00;font-size:11px;'>*</span>" in html, flagged, (sends, fetched))
+                    self.assertEqual("标注日" in html, flagged, (sends, fetched))   # both templates word the footnote with 标注日
+
+    def test_normal_one_send_data_is_not_flagged(self):
+        with patch.object(tm, "SENDS_PER_DAY", 1):
+            self.assertNotIn("*</span>", tm._build_stats_rows([{"date": "d", "fetched": 3, "selected": 1}]))
 
 
 if __name__ == "__main__":
