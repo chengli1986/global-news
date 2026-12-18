@@ -11151,7 +11151,8 @@
         "uniqueness": 0.4,
         "final": 0.815
       },
-      "status": "discovered"
+      "status": "rejected",
+      "reject_reason": "pool-cap"
     },
     {
       "name": "The Moscow Times",
@@ -13510,57 +13511,60 @@
         "uniqueness": 0.85,
         "final": 0.91
       },
-      "status": "rejected",
-      "trial": {
-        "start_date": "2026-12-11",
-        "end_date": "2026-12-18",
-        "report_sent": false,
-        "daily_stats": [
-          {
-            "date": "2026-12-11",
-            "fetched": 3,
-            "selected": 0
-          },
-          {
-            "date": "2026-12-12",
-            "fetched": 3,
-            "selected": 1
-          },
-          {
-            "date": "2026-12-13",
-            "fetched": 3,
-            "selected": 0
-          },
-          {
-            "date": "2026-12-14",
-            "fetched": 3,
-            "selected": 1
-          },
-          {
-            "date": "2026-12-15",
-            "fetched": 3,
-            "selected": 1
-          },
-          {
-            "date": "2026-12-16",
-            "fetched": 3,
-            "selected": 0
-          },
-          {
-            "date": "2026-12-17",
-            "fetched": 3,
-            "selected": 1
-          },
-          {
-            "date": "2026-12-18",
-            "fetched": 0,
-            "selected": 0
-          }
-        ],
-        "outcome": "auto-removed",
-        "auto_decided": true,
-        "candidate_score": 0.91
-      }
+      "status": "discovered",
+      "trial": null,
+      "trial_history": [
+        {
+          "start_date": "2026-12-11",
+          "end_date": "2026-12-18",
+          "report_sent": false,
+          "daily_stats": [
+            {
+              "date": "2026-12-11",
+              "fetched": 3,
+              "selected": 0
+            },
+            {
+              "date": "2026-12-12",
+              "fetched": 3,
+              "selected": 1
+            },
+            {
+              "date": "2026-12-13",
+              "fetched": 3,
+              "selected": 0
+            },
+            {
+              "date": "2026-12-14",
+              "fetched": 3,
+              "selected": 1
+            },
+            {
+              "date": "2026-12-15",
+              "fetched": 3,
+              "selected": 1
+            },
+            {
+              "date": "2026-12-16",
+              "fetched": 3,
+              "selected": 0
+            },
+            {
+              "date": "2026-12-17",
+              "fetched": 3,
+              "selected": 1
+            },
+            {
+              "date": "2026-12-18",
+              "fetched": 0,
+              "selected": 0
+            }
+          ],
+          "outcome": "auto-removed",
+          "auto_decided": true,
+          "candidate_score": 0.91
+        }
+      ]
     },
     {
       "name": "Krebs on Security",
@@ -15716,6 +15720,62 @@
         "authority": 0.8,
         "uniqueness": 0.85,
         "final": 0.843
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Kyiv Independent",
+      "url": "https://kyivindependent.com/news-archive/rss/",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 15,
+        "newest_age_hours": 0.31,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 204,
+        "error": null
+      },
+      "scores": {
+        "reliability": 0.8,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 1.0,
+        "authority": 0.76,
+        "uniqueness": 0.7,
+        "final": 0.848
+      },
+      "status": "discovered"
+    },
+    {
+      "name": "Euractiv",
+      "url": "https://www.euractiv.com/?feed=mcfeed",
+      "language": "en",
+      "category": "europe",
+      "discovered_via": "ai_search",
+      "validation": {
+        "http_status": 200,
+        "parse_ok": true,
+        "article_count": 24,
+        "newest_age_hours": 2.05,
+        "has_descriptions": true,
+        "has_authors": true,
+        "has_categories": true,
+        "avg_description_length": 147,
+        "error": null
+      },
+      "scores": {
+        "reliability": 1.0,
+        "freshness": 1.0,
+        "content_quality": 1.0,
+        "content_depth": 0.6,
+        "authority": 0.76,
+        "uniqueness": 0.6,
+        "final": 0.848
       },
       "status": "discovered"
     }
