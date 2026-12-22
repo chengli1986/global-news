@@ -172,8 +172,14 @@ After Step 5, your work is complete. Do NOT run save, commit, push, or report �
 : "${PROMPT:?PROMPT assignment failed — check for unescaped double quotes in the multi-line string}"
 
 # 30-minute timeout + 30s grace
+# Auto-memory off + no extra MCP servers (2026-12-22): this session reads untrusted
+# web pages with Bash/Write allowed; with auto-memory on, the CLI tells it it may
+# save notes to ~/.claude/projects/-home-ubuntu-global-news/memory/ (the cron run
+# created that directory on 2026-12-13). --strict-mcp-config drops the account
+# connectors (Gmail/Drive/…); WebSearch/WebFetch are built-in and unaffected.
+# Guarded by tests/test_rss_discovery_claude_call.py.
 CLAUDE_BIN="${CLAUDE_BIN:-/home/ubuntu/.npm-global/bin/claude}"
-timeout --kill-after=30 1800 "$CLAUDE_BIN" -p --allowedTools "Bash(*),Write(*),Read(*),WebSearch,WebFetch" --model sonnet "$PROMPT" 2>&1
+CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 timeout --kill-after=30 1800 "$CLAUDE_BIN" -p --strict-mcp-config --allowedTools "Bash(*),Write(*),Read(*),WebSearch,WebFetch" --model sonnet "$PROMPT" 2>&1
 EXIT_CODE=$?
 
 if [ $EXIT_CODE -eq 124 ]; then
