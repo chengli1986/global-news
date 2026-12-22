@@ -201,6 +201,7 @@ An automated experimentation system (Phase B) that tunes news digest quality thr
 Daily LLM-driven pipeline that surfaces new high-quality RSS candidates and queues them for trial:
 
 - **Cron**: daily 04:15 BJT via `scripts/rss-source-discovery.sh` (25min budget, lock-protected)
+- **Claude call isolation** (2026-12-22, PR #4): runs with `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` and `--strict-mcp-config` — the session reads untrusted web pages with Bash/Write allowed, so it must not be told it has a memory dir, and account MCP connectors stay off (34 → 0 tools, ~3K fewer input tokens). Guarded by `tests/test_rss_discovery_claude_call.py`
 - **Pipeline**: discover (Claude Code search) → dedupe → validate (HTTP/parse/freshness) → score (6 dimensions) → save into registry → trigger trial-manager
 - **Categories** (9 total, `config/rss-discovery-categories.json`):
   - `global_finance`, `tech_ai`, `china_depth`, `hk_sea` (incl. Japan/Korea/India queries),
@@ -267,7 +268,7 @@ Rebalanced weights (Apr 2026): reliability 0.25→0.10, content_quality 0.20→0
 ### Tests
 
 ```bash
-python3 -m pytest tests/ -q   # 460 tests (pipeline + trial manager + discovery + sender + rss_registry + demote + backfill + production-review + region-routing + science-health + revival probe + region-rules liveness + contract defenses + rotation ratchet visibility + trial tier lifecycle + self-baseline rotation gate + config-context annotation + same-day run dedup + chronic laggards + quota hold + no-op auto-swap guard + unreachable retry)
+python3 -m pytest tests/ -q   # 470 tests (pipeline + trial manager + discovery + sender + rss_registry + demote + backfill + production-review + region-routing + science-health + revival probe + region-rules liveness + contract defenses + rotation ratchet visibility + trial tier lifecycle + self-baseline rotation gate + config-context annotation + same-day run dedup + chronic laggards + quota hold + no-op auto-swap guard + unreachable retry)
 ./scripts/check-deleted-state-refs.sh            # pre-commit check: no refs to deleted state files
 ./scripts/check-shell-prompt-assignments.sh      # pre-commit check: multi-line shell VAR="..." must have : "${VAR:?...}" guard
 ```
