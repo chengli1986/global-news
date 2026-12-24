@@ -328,15 +328,15 @@
         "limit": 3
       },
       {
-        "name": "联合早报",
-        "url": "https://plink.anyfeeder.com/zaobao/realtime/china",
+        "name": "Mongabay",
+        "url": "https://news.mongabay.com/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
       },
       {
-        "name": "Mongabay",
-        "url": "https://news.mongabay.com/feed/",
+        "name": "Stateline",
+        "url": "https://stateline.org/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
