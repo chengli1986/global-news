@@ -350,7 +350,7 @@
       "url": "https://www.politico.eu/feed/",
       "language": "en",
       "category": "europe",
-      "status": "production",
+      "status": "rejected",
       "discovered_via": "ai_search",
       "validation": {
         "http_status": 200,
@@ -372,7 +372,7 @@
         "uniqueness": 0.95,
         "final": 0.91
       },
-      "reject_reason": null,
+      "reject_reason": "http-403-from-ec2-since-1224",
       "trial": {
         "start_date": "2026-05-02",
         "end_date": "2026-05-05",
