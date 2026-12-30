@@ -81,7 +81,7 @@ python3 rss-health-check.py --email
 - **tech_ai** (12): Ars Technica, BBC Technology, IEEE Spectrum, MIT Technology Review, NYT Technology, Solidot, TechCrunch, The Verge, Wired, 虎嗅, 量子位, 钛媒体
 - **global_finance** (10): BBC Business, Bloomberg, Bloomberg Econ, Bloomberg Politics, CNBC, Economist Business, Economist Finance, Economist Leaders, FT, NYT Business (CoinDesk demoted 2026-12-08: HTTP 429 from this EC2 for 3 consecutive days, technical reason so the weekly revival probe can bring it back; The Block started a 7-day trial the same day as the crypto replacement — manual start, so 3 trials run at once until Irish Times ends)
 - **vertical** (5): Economist Science, Foreign Policy, IPS News, Nautilus Magazine, ProPublica
-- **hk_sea** (5): CNA, Korea Herald, Philippine Daily Inquirer, Rappler, SCMP
+- **hk_sea** (4): CNA, Korea Herald, Rappler, SCMP (Philippine Daily Inquirer demoted 2026-12-30: 403 from EC2)
 - **europe** (3): Al Jazeera English, BBC World, France24 English (Politico Europe demoted 2026-12-27: HTTP 403 from EC2 since 12-24, technical reason so the weekly revival probe keeps checking it; RFI English demoted 2026-11-15: lowest in group for 13 weeks, avg ~24% selected vs 50–90%)
 - **china_depth** (5): BBC中文, RFI中文, 界面新闻, 端傳媒 Initium Media, 纽约时报中文
 - **north_america** (3): Globe & Mail, Politico US Politics, The New Yorker
