@@ -3558,7 +3558,7 @@
       "url": "https://newsinfo.inquirer.net/feed",
       "language": "en",
       "category": "hk_sea",
-      "status": "production",
+      "status": "rejected",
       "discovered_via": "ai_search",
       "validation": {
         "http_status": 200,
@@ -3580,7 +3580,7 @@
         "uniqueness": 0.88,
         "final": 0.871
       },
-      "reject_reason": null,
+      "reject_reason": "http-403-from-ec2-since-1218",
       "trial": {
         "start_date": "2026-05-29",
         "end_date": "2026-06-01",

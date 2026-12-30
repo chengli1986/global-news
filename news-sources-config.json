@@ -249,12 +249,6 @@
         "limit": 3
       },
       {
-        "name": "Philippine Daily Inquirer",
-        "url": "https://newsinfo.inquirer.net/feed",
-        "keywords": [],
-        "limit": 3
-      },
-      {
         "name": "Rappler",
         "url": "https://www.rappler.com/feed/",
         "keywords": [],
