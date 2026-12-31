@@ -316,15 +316,15 @@
         "limit": 3
       },
       {
-        "name": "Stateline",
-        "url": "https://stateline.org/feed/",
+        "name": "Inside Climate News",
+        "url": "https://insideclimatenews.org/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
       },
       {
-        "name": "Inside Climate News",
-        "url": "https://insideclimatenews.org/feed/",
+        "name": "NK News",
+        "url": "https://www.nknews.org/feed/",
         "keywords": [],
         "limit": 3,
         "trial": true
